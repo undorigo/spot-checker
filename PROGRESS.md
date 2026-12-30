@@ -21,7 +21,8 @@ M1 starts with `config-validation`. It also adds the fields that the values belo
 - **Upper limit for the mean wind:** 30 kn for wingfoil. Above that, only windsurfing is possible.
 - **Wing by mean wind:** 5.0 m² below 20 kn, 4.2 m² from 20 to 25 kn, 3.0 m² above 25 kn.
 - **Surf, waves:** very good from 1.5 to 2.0 m, maybe up to 2.5 m. 1.0 m is too low.
-- **Surf, wind:** green below 10 kn, or up to 15 kn if it is offshore.
+- **Surf, wind:** green below 10 kn outside the Baltic, and up to 15 kn at any spot if it is offshore.
+- **Baltic exception for surfing:** waves there usually come only with autumn and winter storms, so wind is always part of good conditions. At Weissenhaus, Timmendorfer Strand, Göhren, Prora and Vitte, wind from every direction that is not offshore, so also side-shore, is green up to 25 kn, yellow up to 30 kn, then red. The exception does not change the limits for offshore wind. A surf school on the Baltic calls [Beaufort 6](https://coconut-sports.de/europa/deutschland/ostsee-surfen-kitesurfen-sup/) (22 to 27 kn) perfect for surfing without a sail. There is no source for the 30 kn, but in three years, waves of 1.5 to 2.5 m hardly ever came with more wind.
 - **Models disagree** if they differ by more than 5 kn or 30°.
 - **Time window:** at least 2 hours, on any day.
 - **Gear:** the app names the wing size, but no boards or foils. There is no surfboard yet, so Waves mode names no gear. The windsurf gear follows later.
@@ -32,14 +33,12 @@ M1 starts with `config-validation`. It also adds the fields that the values belo
 - **Upper limit for windsurfing:** 40 kn, the end of Beaufort 8.
 - **Wave height:** 1.5 to 2.0 m green, 1.25 to 1.5 m and 2.0 to 2.5 m yellow, otherwise red. `swell_min_m` is where green starts, like `mean_wind_min_kn`. The whole range is above the 1 m or so that guides recommend for beginners.
 - **Wave period:** from 3 s. Waves of 1.25 m or more never had less than 3.6 s in three years, so this has no effect for now.
-- **Stronger wind when surfing:** offshore is yellow from 15 to 20 kn, then red, because it pushes a beginner out to sea. Every other direction is yellow from 10 to 15 kn, then red. These are the "configured limits" in `surf-profile`, so offshore wind is not green at every speed. If at least one model or the mean reports offshore wind, but not all of them do, the hour is rated both ways and the stricter result counts.
-- **Baltic exception:** suggested by the owner, because waves there usually come only with autumn and winter storms, so wind is always part of good conditions. At Weissenhaus, Timmendorfer Strand, Göhren, Prora and Vitte, wind from every direction that is not offshore, so also side-shore, is green up to 25 kn, yellow up to 30 kn, then red. The limits for offshore wind stay the same. A surf school on the Baltic calls [Beaufort 6](https://coconut-sports.de/europa/deutschland/ostsee-surfen-kitesurfen-sup/) (22 to 27 kn) perfect for surfing without a sail. There is no source for the 30 kn, but in three years, waves of 1.5 to 2.5 m hardly ever came with more wind.
+- **Stronger wind when surfing:** offshore is yellow from 15 to 20 kn, then red, because it pushes a beginner out to sea. Outside the Baltic, every other direction is yellow from 10 to 15 kn, then red. Together with the Baltic exception, these are the "configured limits" in `surf-profile`, so offshore wind is not green at every speed. If at least one model or the mean reports offshore wind, but not all of them do, the hour is rated both ways and the stricter result counts.
 
 For thunderstorms the feature list takes the strict reading: one model is enough for red, because weather codes cannot be averaged.
 
 ## Still missing
 
-- Before `surf-profile`: does the owner confirm the Baltic exception with 25 and 30 kn?
 - Windsurf gear: sail sizes with their wind range
 - Before M3: does the owner confirm the answer card plus timeline (handover section 9)?
 - Approval in M1: the dev dependency `@vitest/coverage-v8`, to measure the goal of 90 % coverage (feature `rule-coverage`)
