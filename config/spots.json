@@ -2,26 +2,103 @@
   "default_mode": "wind",
   "spots": [
     {
-      "name": "Example spot wind",
-      "lat": null,
-      "lon": null,
+      "name": "Altenteil (Fehmarn)",
+      "lat": 54.5309,
+      "lon": 11.0809,
       "sports": ["wingfoil", "windsurf"],
-      "good_wind_directions": [[200, 340]],
-      "offshore": [[30, 150]]
+      "good_wind_directions": [[280, 325]],
+      "offshore": [[120, 265]]
     },
     {
-      "name": "Example spot surf",
-      "lat": null,
-      "lon": null,
-      "sports": ["surf"],
-      "wave_model": null,
-      "good_swell_directions": [[270, 330]],
-      "offshore": [[60, 150]]
+      "name": "Weissenhaus",
+      "lat": 54.306,
+      "lon": 10.756,
+      "sports": ["wingfoil", "windsurf", "surf"],
+      "good_wind_directions": [[285, 325]],
+      "offshore": [[85, 275]],
+      "wave_model": "ewam",
+      "good_swell_directions": [[280, 35]]
+    },
+    {
+      "name": "Timmendorfer Strand",
+      "lat": 54.0014,
+      "lon": 10.7841,
+      "sports": ["wingfoil", "windsurf", "surf"],
+      "good_wind_directions": [[35, 100]],
+      "offshore": [[150, 320]],
+      "wave_model": "ewam",
+      "good_swell_directions": [[35, 100]]
+    },
+    {
+      "name": "Heiligenhafen",
+      "lat": 54.3828,
+      "lon": 10.9539,
+      "sports": ["wingfoil", "windsurf"],
+      "good_wind_directions": [[295, 335]],
+      "offshore": [[115, 265]]
+    },
+    {
+      "name": "Göhren Nordstrand (Rügen)",
+      "lat": 54.3473,
+      "lon": 13.7407,
+      "sports": ["wingfoil", "windsurf", "surf"],
+      "good_wind_directions": [[35, 100]],
+      "offshore": [[125, 305]],
+      "wave_model": "ewam",
+      "good_swell_directions": [[325, 100]]
+    },
+    {
+      "name": "Prora (Rügen)",
+      "lat": 54.4442,
+      "lon": 13.5756,
+      "sports": ["wingfoil", "windsurf", "surf"],
+      "good_wind_directions": [[350, 35]],
+      "offshore": [[165, 335]],
+      "wave_model": "ewam",
+      "good_swell_directions": [[10, 145]]
+    },
+    {
+      "name": "Ummanz (Rügen)",
+      "lat": 54.4681,
+      "lon": 13.1373,
+      "sports": ["wingfoil", "windsurf"],
+      "good_wind_directions": [[215, 10]],
+      "offshore": [[40, 185]]
+    },
+    {
+      "name": "Vitte (Hiddensee)",
+      "lat": 54.5703,
+      "lon": 13.1011,
+      "sports": ["wingfoil", "windsurf", "surf"],
+      "good_wind_directions": [[295, 335]],
+      "offshore": [[30, 165]],
+      "wave_model": "ewam",
+      "good_swell_directions": [[225, 345]]
+    },
+    {
+      "name": "Fish Factory (Hanstholm)",
+      "lat": 57.1251,
+      "lon": 8.6217,
+      "sports": ["wingfoil", "windsurf", "surf"],
+      "good_wind_directions": [[260, 325]],
+      "offshore": [[115, 250]],
+      "wave_model": "ewam",
+      "good_swell_directions": [[215, 325]]
+    },
+    {
+      "name": "Klitmøller Riff",
+      "lat": 57.0449,
+      "lon": 8.4786,
+      "sports": ["wingfoil", "windsurf", "surf"],
+      "good_wind_directions": [[215, 260], [35, 55]],
+      "offshore": [[75, 205]],
+      "wave_model": "ewam",
+      "good_swell_directions": [[215, 325], [35, 55]]
     }
   ],
   "profiles": {
     "wingfoil": { "mean_wind_min_kn": 15 },
     "windsurf": { "mean_wind_min_kn": 20 },
-    "surf": { "swell_min_m": null, "period_min_s": null }
+    "surf": { "swell_min_m": 1.5, "period_min_s": null }
   }
 }

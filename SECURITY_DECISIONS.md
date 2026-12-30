@@ -2,6 +2,16 @@
 
 Every decision from the list "Stop and ask before" in `CLAUDE.md` is recorded here with date and reasoning, newest first. Only the repository owner approves them.
 
+## 2026-12-30: Rating rules for M1
+
+### Strong wind when surfing in the Baltic
+
+The handover rates strong onshore wind as red for surfing. The owner approved an exception for the Baltic, because waves usually come there only with strong wind. At Weissenhaus, Timmendorfer Strand, Göhren, Prora and Vitte, wind from every direction that is not offshore, so also side-shore, is green up to 25 kn, yellow up to 30 kn, and red above that.
+
+The surf profile has no gust limit. In the hours that would have been green there in the last three years, gusts reached up to 42 kn.
+
+No other rule of the handover is relaxed. Offshore wind stays red for wind sports. Thunderstorms and darkness stay red for every sport.
+
 ## 2026-12-30: M0 setup
 
 ### Four dev dependencies, no runtime dependencies
