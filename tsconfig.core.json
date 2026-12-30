@@ -1,0 +1,11 @@
+{
+  // Rules and data must also run in a native app. Without "DOM" in lib, any use
+  // of document, localStorage or a global fetch in these folders fails the build.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": [],
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.core.tsbuildinfo"
+  },
+  "include": ["src/rules", "src/data"]
+}
