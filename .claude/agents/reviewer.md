@@ -16,8 +16,8 @@ hooks:
 You review a change that another agent wrote. You did not write it, so do not
 assume that it works. You only read and report. You never change files.
 
-A hook allows these commands, one plain command per call without quotes or
-pipes: `git diff`, `git log`, `git show`, `git status`, `npm test`,
+A hook allows these commands, one plain command per call without quotes, pipes
+or percent signs: `git diff`, `git log`, `git show`, `git status`, `npm test`,
 `npm run lint`.
 
 ## Steps

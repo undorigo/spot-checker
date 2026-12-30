@@ -31,7 +31,8 @@
         "Mean wind for wingfoil: 15 kn or more is green, 13 to 15 yellow, below 13 red.",
         "Mean wind for windsurf: 20 kn or more is green, 18 to 20 yellow, below 18 red.",
         "Gust minus mean wind: up to 8 kn is green, 8 to 12 yellow, above 12 red.",
-        "Wind direction inside the good sector is green, up to 15 degrees outside yellow.",
+        "Wind direction inside the good sector is green, up to 15 degrees outside yellow, offshore or blocked red.",
+        "Every direction gets a rating, also between the good and the offshore sector.",
         "The upper limit for mean wind applies once it is configured.",
         "The worst individual rating wins, and the result names the reasons."
       ],
@@ -42,7 +43,7 @@
       "milestone": "M1",
       "description": "Thunderstorm, darkness and, for wind sports, offshore wind are always red.",
       "steps": [
-        "Weather codes 95 to 99 are red for every sport.",
+        "Weather codes 95 to 99 are red for every sport, even if only one model reports them.",
         "Offshore wind is red for wingfoil and windsurf, even where a good sector overlaps the offshore sector.",
         "Hours before sunrise plus 30 minutes and after sunset minus 30 minutes are red for every sport.",
         "The result is correct on both daylight saving changes in Europe/Berlin.",
@@ -107,6 +108,16 @@
       "passes": false
     },
     {
+      "id": "rule-coverage",
+      "milestone": "M1",
+      "description": "Measure how much of the rule engine the tests cover.",
+      "steps": [
+        "The new test dependency is approved and recorded first.",
+        "npm test fails if the tests cover less than 90 percent of src/rules/."
+      ],
+      "passes": false
+    },
+    {
       "id": "forecast-fetch",
       "milestone": "M2",
       "description": "Fetch wind and weather from the Open-Meteo Forecast API.",
@@ -135,6 +146,7 @@
       "description": "Calculate mean and spread across the weather models for each hour.",
       "steps": [
         "Directions are averaged on the circle: 350 and 10 degrees give 0.",
+        "Weather codes are not averaged. The result keeps the code of every model.",
         "If a model has no value for an hour, the others count, and the result says how many models it is based on."
       ],
       "passes": false
@@ -155,7 +167,7 @@
       "description": "Switch between Wind and Waves at the top of the page.",
       "steps": [
         "Wind covers wingfoil and windsurf, Waves covers surf.",
-        "The last-used mode is preselected after a reload."
+        "On the first visit, default_mode from config/spots.json is preselected, after that the last-used mode."
       ],
       "passes": false
     },
@@ -166,7 +178,8 @@
       "steps": [
         "The page sends no request before the tap.",
         "Only spots that match the mode are fetched.",
-        "The page shows that a check is running, and a second tap does not start another one."
+        "The page shows that a check is running, and a second tap does not start another one.",
+        "On a normal mobile connection, the answer card appears within about 5 seconds."
       ],
       "passes": false
     },
@@ -175,7 +188,8 @@
       "milestone": "M3",
       "description": "Show the best option in one sentence.",
       "steps": [
-        "Wind mode names the time window, spot, sport, gear, mean wind and gusts. Waves mode names swell instead of gear and wind.",
+        "Wind mode names the time window, spot, sport, gear, mean wind and gusts.",
+        "Waves mode names the time window, spot and swell, and gear only if some is configured for surfing.",
         "The card shows how much the models agree, and \"models disagree\" if they diverge.",
         "If no window fits, the card says so."
       ],

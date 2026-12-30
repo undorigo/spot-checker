@@ -4,7 +4,9 @@ As of 2026-12-30
 
 ## Status
 
-M0 is done: project scaffold, Claude Code setup (permissions, hooks, `reviewer`, `finish-feature`), CI and feature list. The app shows only a placeholder page. None of the 23 features in `feature_list.json` has been started.
+M0 is done: project scaffold, Claude Code setup (permissions, hooks, `reviewer`, `finish-feature`), CI and feature list. The app shows only a placeholder page. None of the 24 features in `feature_list.json` has been started.
+
+The repository is public, which GitHub Pages requires on the free plan. That settles the hosting item in handover section 9.
 
 ## Next step
 
@@ -22,12 +24,16 @@ Values still missing, from handover section 9:
 
 Gaps in the rules of handover section 3:
 
-1. **Directions between the sectors:** a direction more than 15° outside the good sector that is not offshore has no rating. Proposal: red.
-2. **Disagreeing models:** no number says when models "diverge strongly", for example a difference in knots.
-3. **Side-shore wind:** the configuration knows only the offshore sector, so onshore and side-shore are not defined. For surfing, side-shore wind also has no rating.
-4. **Hours with a single model:** ICON-D2 ends before the 48 hours are over (see below). Only ECMWF is left then, with nothing to compare it to. Can such an hour be green?
+1. **Directions between the sectors:** a direction more than 15° outside the good sector that is not offshore has no rating. The handover also calls "blocked" directions red without defining them. Proposal: every direction more than 15° outside counts as blocked and is red.
+2. **Side-shore wind:** the configuration knows only the offshore sector, so onshore and side-shore are not defined. For surfing, side-shore wind also has no rating.
+3. **Disagreeing models:** no number says when models "diverge strongly", for example a difference in knots or degrees.
+4. **Offshore in only one model:** the rating uses the mean direction. It can lie outside the offshore sector even though one model reports offshore wind. Proposal: red as soon as one model reports it.
+5. **Hours with a single model:** ICON-D2 ends before the 48 hours are over (see below). Only ECMWF is left then, with nothing to compare it to. Can such an hour be green?
+6. **Gear for surfing:** the acceptance criteria want the matching gear on the answer card, but the gear list has only wings and sails. Should Waves mode name a board?
 
-Approval needed in M1: the dev dependency `@vitest/coverage-v8`, to measure the goal of 90 % coverage.
+For thunderstorms the feature list takes the strict reading: one model is enough for red, because weather codes cannot be averaged.
+
+Approval needed in M1: the dev dependency `@vitest/coverage-v8`, to measure the goal of 90 % coverage (feature `rule-coverage`).
 
 ## Open-Meteo, checked on 2026-12-30
 

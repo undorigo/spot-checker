@@ -24,12 +24,14 @@ CI downloads Gitleaks 8.30.1 from its GitHub release and checks the SHA-256 befo
 
 ### Permissions and hooks for Claude Code
 
-`.claude/settings.json` allows and denies the commands from handover section 5. A hook blocks every tool call that names a `.env` file. A second hook limits the `reviewer` to commands that only read.
+`.claude/settings.json` allows and denies the commands from handover section 5. A hook blocks every tool call that names a `.env` file or a variant such as `.env.local`, `.envrc` or `prod.env`. A second hook limits the `reviewer` to commands that only read.
 
 Known limits:
 
-- Deny rules compare the text of a command. They stop `curl ...`, but not `/usr/bin/curl ...` or a script that opens a connection itself.
-- The `.env` hook sees only names. `cat .e*` or a recursive search still reaches such a file. This project has none and needs none.
+- Deny rules compare the text of a command. They stop `curl ...`, but not `/usr/bin/curl ...` or a script that opens a connection itself. They know the usual spellings of a force push, but not `git push -uf` or `git push --mirror`. No push is on the allow list, though.
+- `git diff` is allowed with all its options, and `git diff --output=<file>` writes a file.
+- The `.env` hook sees only names. `cat .e*`, quotes inside the name or a recursive search still reach such a file. This project has none and needs none.
+- The `reviewer` may run `npm test` and `npm run lint`. Both run what the branch under review defines, and that could write files.
 - Nothing on GitHub protects `main` yet. The ban on force pushes applies only to Claude Code on this computer.
 
 If the `.env` hook fails, for example because `jq` is missing, it blocks every tool call. To repair it, fix the script or remove the hook from `.claude/settings.json` by hand.
