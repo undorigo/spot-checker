@@ -99,6 +99,6 @@
   "profiles": {
     "wingfoil": { "mean_wind_min_kn": 15 },
     "windsurf": { "mean_wind_min_kn": 20 },
-    "surf": { "swell_min_m": 1, "period_min_s": null }
+    "surf": { "swell_min_m": 1.5, "period_min_s": null }
   }
 }
