@@ -1,0 +1,43 @@
+# Security decisions
+
+Every decision from the list "Stop and ask before" in `CLAUDE.md` is recorded here with date and reasoning, newest first. Only the repository owner approves them.
+
+## 2026-12-30: M0 setup
+
+### Four dev dependencies, no runtime dependencies
+
+`vite`, `typescript`, `vitest` and `@biomejs/biome`. The first three are set by the handover. Biome does the linting and formatting instead of ESLint with Prettier, because it adds 2 packages instead of 91 and supports TypeScript 7.
+
+`.npmrc` turns off install scripts, so a compromised package cannot run code during `npm install` or `npm ci`. Only the optional package `fsevents` has such a script, and everything works without it.
+
+### Node 26
+
+Node 25 has had no security updates since June 2026. Node 26 is supported until April 2029. `package.json` sets the version for this project and for CI.
+
+### CI workflow on pull requests
+
+`.github/workflows/ci.yml` runs lint, tests, build, `npm audit` and Gitleaks. It has a read-only token and no secrets. It uses only GitHub's own actions `checkout` and `setup-node`, pinned to commits, because a version tag can be moved to different code later.
+
+### Gitleaks as a pinned download
+
+CI downloads Gitleaks 8.30.1 from its GitHub release and checks the SHA-256 before running it. The official `gitleaks-action` would be a third-party action with access to the workflow's token. The price: new versions have to be entered by hand.
+
+### Permissions and hooks for Claude Code
+
+`.claude/settings.json` allows and denies the commands from handover section 5. A hook blocks every tool call that names a `.env` file. A second hook limits the `reviewer` to commands that only read.
+
+Known limits:
+
+- Deny rules compare the text of a command. They stop `curl ...`, but not `/usr/bin/curl ...` or a script that opens a connection itself.
+- The `.env` hook sees only names. `cat .e*` or a recursive search still reaches such a file. This project has none and needs none.
+- Nothing on GitHub protects `main` yet. The ban on force pushes applies only to Claude Code on this computer.
+
+If the `.env` hook fails, for example because `jq` is missing, it blocks every tool call. To repair it, fix the script or remove the hook from `.claude/settings.json` by hand.
+
+### Open-Meteo stays the only network target
+
+Both Open-Meteo APIs accept requests directly from the browser (see `PROGRESS.md`). The app needs no forwarding function and contacts no other service.
+
+### `.DS_Store` removed from Git
+
+The file was committed by accident in `afc89e4`. It contains only the folder name `docs`. It stays in the history, because that is harmless and removing it would need a force push. `.gitignore` now excludes it.
