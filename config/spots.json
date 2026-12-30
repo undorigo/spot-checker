@@ -1,0 +1,27 @@
+{
+  "default_mode": "wind",
+  "spots": [
+    {
+      "name": "Example spot wind",
+      "lat": null,
+      "lon": null,
+      "sports": ["wingfoil", "windsurf"],
+      "good_wind_directions": [[200, 340]],
+      "offshore": [[30, 150]]
+    },
+    {
+      "name": "Example spot surf",
+      "lat": null,
+      "lon": null,
+      "sports": ["surf"],
+      "wave_model": null,
+      "good_swell_directions": [[270, 330]],
+      "offshore": [[60, 150]]
+    }
+  ],
+  "profiles": {
+    "wingfoil": { "mean_wind_min_kn": 15 },
+    "windsurf": { "mean_wind_min_kn": 20 },
+    "surf": { "swell_min_m": null, "period_min_s": null }
+  }
+}
