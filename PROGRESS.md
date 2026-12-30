@@ -8,7 +8,7 @@ M0 is done: project scaffold, Claude Code setup (permissions, hooks, `reviewer`,
 
 The repository is public, which GitHub Pages requires on the free plan. That settles the hosting item in handover section 9.
 
-The owner's ten spots are in `config/spots.json`. Their directions are proposals until the owner confirms them.
+The owner's ten spots are in `config/spots.json`. Their directions come from spot guides and the coastline. The owner has not confirmed them yet.
 
 ## Next step
 
@@ -16,46 +16,56 @@ M1 starts with `config-validation`. It also adds the fields that the values belo
 
 ## Decided by the owner on 2026-12-30
 
-- **Offshore wind** is red for wind sports as soon as one model reports it.
-- **Directions near the good sector** are yellow.
-- **Time window:** at least 2 hours. No fixed hours on weekdays or weekends.
-- **Gear:** wings with 5.0, 4.2 and 3.0 m². There is no surfboard yet, so Waves mode names no gear. The windsurf gear follows later.
-
-## Proposed, waiting for the owner
-
-- **All directions between the good and the offshore sector** are yellow. Directions blocked by land belong to the offshore sector.
-- **Models disagree** if they differ by more than 5 kn or 30°. In the last 60 days that was true for about 5 % of the windy hours, measured on short forecasts.
+- **The best wind direction** counts much more than directions that merely work.
+- **Offshore wind** is red for wind sports as soon as one model reports it. As in the handover, directions blocked by land count as offshore.
+- **Upper limit for the mean wind:** 30 kn for wingfoil. Above that, only windsurfing is possible.
 - **Wing by mean wind:** 5.0 m² below 20 kn, 4.2 m² from 20 to 25 kn, 3.0 m² above 25 kn.
-- **Upper limit for the mean wind:** 30 kn for wingfoil and windsurf.
-- **Surf, starting values for a beginner:**
-  - Waves: 0.5 to 1.0 m green, 0.3 to 0.5 m and 1.0 to 1.5 m yellow, otherwise red. Period from 3 s, which only filters out chop. Guides recommend 8 s or more, but the Baltic spots never reached 7 s in 92 days.
-  - Wind: below 10 kn green. Offshore: green up to 15 kn, yellow up to 20 kn, then red, because it pushes a beginner out to sea. Every other direction counts as onshore: yellow up to 15 kn, then red.
+- **Surf:** waves of at least 1.0 m, better 1.5 m. Wind is green below 10 kn, or up to 15 kn if it is offshore.
+- **Models disagree** if they differ by more than 5 kn or 30°.
+- **Time window:** at least 2 hours, on any day.
+- **Gear:** the app names the wing size, but no boards or foils. There is no surfboard yet, so Waves mode names no gear. The windsurf gear follows later.
+
+## Proposed, the owner can still change it
+
+- **How the best wind direction counts:** `good_wind_directions` holds only the best directions, and only they are green. Every other direction is yellow, no matter how far it is from the best one, until the offshore sector begins. This settles the directions beyond the 15° in the handover.
+- **Upper limit for windsurfing:** 40 kn, the end of Beaufort 8.
+- **Wave height:** 1.25 to 1.75 m green, 1.0 to 1.25 m and 1.75 to 2.0 m yellow, otherwise red. Guides recommend at most about 1 m for beginners, so the upper limit matters.
+- **Wave period:** from 3 s. Waves of 1 m or more never had less than 3.7 s in 93 days, so this has no effect for now.
+- **Stronger wind when surfing:** offshore is yellow from 15 to 20 kn, then red, because it pushes a beginner out to sea. Every other direction is yellow from 10 to 15 kn, then red.
 
 For thunderstorms the feature list takes the strict reading: one model is enough for red, because weather codes cannot be averaged.
 
 ## Still missing
 
-- Vitte: which sports (`null` in the configuration)
-- Weissenhäuser Strand: the coordinates belong to the neighbouring beach Weißenhaus, 2 km further west. Which one is meant?
 - Windsurf gear: sail sizes with their wind range
+- Before M3: does the owner confirm the answer card plus timeline (handover section 9)?
 - Approval in M1: the dev dependency `@vitest/coverage-v8`, to measure the goal of 90 % coverage (feature `rule-coverage`)
+
+## What these values mean in practice
+
+Tested with the 93 days up to 2026-12-30, counting windows of at least 2 hours in daylight:
+
+- **Wind sports:** 30 days had at least one green spot. With the wider sectors used before, it was 39. The wind is the mean of ICON-D2 and DMI.
+- **Surf:** 13 days were green, all of them in Denmark. The Baltic spots never were, because waves of 1 m or more came there almost only with too much wind.
 
 ## Where the directions come from
 
-The good sectors follow the guides. The offshore sectors follow the coastline, checked with the Open-Meteo elevation data around each spot.
+The best directions follow the guides. The offshore sectors follow the coastline, checked with the Open-Meteo elevation data around each spot. The compass points are rough, the degrees in `config/spots.json` count. NW on its own stands for 295 to 335°.
 
-| Spot | Basis | Note |
-| --- | --- | --- |
-| Altenteil | Owner, [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Altenteil), [spotnetz](https://www.spotnetz.de/deutschland/schleswig-holstein/fehmarn/fehmarn-altenteil/) | |
-| Weissenhäuser Strand | dailydose [1](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Wei%C3%9Fenhaus) [2](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Wei%C3%9Fenhaeuser%20Strand), [surf](https://www.surf-magazin.de/spots-und-reviere/ostsee/spotguide-die-besten-windsurf-spots-von-kiel-bis-weissenhaus/) | West wind is called too offshore and gusty, so it is red. |
-| Timmendorfer Strand | [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Timmendorfer%20Strand), [kiteforum](https://se.kiteforum.com/kitesurf/spot/timmendorfer_strand) | The guides disagree on north and south-east, so both are yellow. |
-| Heiligenhafen | [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Heiligenhafen), [spotnetz](https://www.spotnetz.de/deutschland/schleswig-holstein/heiligenhafen-region/heiligenhafen/) | Flat water with east wind |
-| Göhren | Coastline only | No guide names wind directions. One [guide](https://web.kite-and-windsurfing-guide.com/en/spots/kiteboarding-windsurfing-sup/goehren-ruegen-ruegen-germany.html) warns of waves, currents and boulders. |
-| Prora | [spotnetz](https://www.spotnetz.de/deutschland/mecklenburg-vorpommern/ruegen/ruegen-prora/), [surf](https://www.surf-magazin.de/spots-und-reviere/ostsee/spot-guide-die-besten-windsurf-spots-auf-ruegen/) | |
-| Ummanz | [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Ummanz&spot_b=Suhrendorf), [spotnetz](https://www.spotnetz.de/deutschland/mecklenburg-vorpommern/ruegen/ruegen-suhrendorf/) | Guides accept offshore wind in the shallow lagoon. It stays red here. |
-| Vitte | [visit-mv](https://www.visit-mv.com/destinations/a-surfspot-hiddensee), [spotnetz](https://www.spotnetz.de/deutschland/mecklenburg-vorpommern/hiddensee/) | |
-| Fish Factory | [spotnetz](https://www.spotnetz.de/daenemark/limfjord/hanstholm/hanstholm-fischfabrik/), swell from [Cold Hawaii Surf Camp](https://coldhawaiisurfcamp.com/spot-guide/) | Rated as an expert spot for windsurfing |
-| Klitmøller | [spotnetz](https://www.spotnetz.de/daenemark/limfjord/klitmoeller/klitmoeller-muschelriff/), [surf](https://www.surf-magazin.de/en/spots-and-areas/international/denmark/area-info-cold-hawaii-denmark-all-surf-spots-in-klitmoller-at-a-glance/) | Rated as an expert spot. The guides also like south wind, but it is offshore and stays red. |
+| Spot | Best (green) | Guides also name (yellow) | Basis and notes |
+| --- | --- | --- | --- |
+| Altenteil | WNW to NW | NE to E | Owner, [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Altenteil), [spotnetz](https://www.spotnetz.de/deutschland/schleswig-holstein/fehmarn/fehmarn-altenteil/), [boardflash](https://boardflash.de/webcam/) |
+| Weissenhaus | WNW to NW | | [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Wei%C3%9Fenhaus), [surf](https://www.surf-magazin.de/spots-und-reviere/ostsee/spotguide-die-besten-windsurf-spots-von-kiel-bis-weissenhaus/). West wind is called too offshore and gusty, so it is red. |
+| Timmendorfer Strand | NE to E | N to NNE | [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Timmendorfer%20Strand), [kiteforum](https://se.kiteforum.com/kitesurf/spot/timmendorfer_strand). They disagree on north and south-east, so both are yellow. |
+| Heiligenhafen | NW | W to WNW, E | [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Heiligenhafen), [spotnetz](https://www.spotnetz.de/deutschland/schleswig-holstein/heiligenhafen-region/heiligenhafen/). Flat water with east wind |
+| Göhren | NE to E | | The least certain entry. The [surf school](https://www.proboarding.de/wellenreiten/) names east wind, a [forum](https://oaseforum.de/showthread.php?t=168072) north-east to east, both for waves. A [guide](https://web.kite-and-windsurfing-guide.com/en/spots/kiteboarding-windsurfing-sup/goehren-ruegen-ruegen-germany.html) warns of waves, currents and boulders. |
+| Prora | N to NNE | NE to SE | [spotnetz](https://www.spotnetz.de/deutschland/mecklenburg-vorpommern/ruegen/ruegen-prora/), [surf](https://www.surf-magazin.de/spots-und-reviere/ostsee/spot-guide-die-besten-windsurf-spots-auf-ruegen/) |
+| Ummanz | SW to N | | [dailydose](https://www.dailydose.de/spotguide/spotguide.php?spot_a=Ummanz&spot_b=Suhrendorf), [spotnetz](https://www.spotnetz.de/deutschland/mecklenburg-vorpommern/ruegen/ruegen-suhrendorf/). They name no favourite within this range. They accept offshore wind in the shallow lagoon, but it stays red here. |
+| Vitte | NW | SW to W, N | [visit-mv](https://www.visit-mv.com/destinations/a-surfspot-hiddensee), [spotnetz](https://www.spotnetz.de/deutschland/mecklenburg-vorpommern/hiddensee/) |
+| Fish Factory | W to NW | E | [spotnetz](https://www.spotnetz.de/daenemark/limfjord/hanstholm/hanstholm-fischfabrik/), [Cold Hawaii Surf Camp](https://coldhawaiisurfcamp.com/spot-guide/). Rated as an expert spot for windsurfing |
+| Klitmøller | SW to WSW, NE | W, NW to N | [spotnetz](https://www.spotnetz.de/daenemark/limfjord/klitmoeller/klitmoeller-muschelriff/), [surf](https://www.surf-magazin.de/en/spots-and-areas/international/denmark/area-info-cold-hawaii-denmark-all-surf-spots-in-klitmoller-at-a-glance/). Rated as an expert spot. They also like south wind, but it is offshore and stays red. |
+
+The swell sectors of Fish Factory and Klitmøller follow Cold Hawaii Surf Camp, the others the coastline and the wave directions of the last 93 days.
 
 Ummanz and Vitte lie in a national park that restricts [windsurfing](https://www.nationalpark-vorpommersche-boddenlandschaft.de/en/experience-recuperate/out-and-about-in-nature/on-the-water/surfing-and-kitesurfing) to certain areas. Its page says nothing about wingfoiling.
 
@@ -63,13 +73,16 @@ Ummanz and Vitte lie in a national park that restricts [windsurfing](https://www
 
 Both Open-Meteo APIs can be called directly from the browser, so no forwarding function is needed. Safari on the iPhone and GitHub Pages have not been tested yet.
 
-- **Request the sea cell** with `cell_selection=sea`. The default is a cell on land, where gusts were about 12 kn above the mean wind instead of 6 kn. With the limit of 8 kn, that left 0 to 3 green wingfoil days per spot in the last 93 days, instead of 0 to 20.
-- **Models:** `icon_d2`, `dmi_harmonie_arome_europe` and `ecmwf_ifs` cover all ten spots. ICON-D2 ends 1 to 2 hours before the 48 hours are over, the other two do not. So there are always at least two models to compare.
+- **Request the sea cell** with `cell_selection=sea`. The default is a cell on land, where gusts were about 12 kn above the mean wind instead of 6 kn. That left almost no green days.
+- **Models:** `icon_d2`, `dmi_harmonie_arome_europe` and `ecmwf_ifs` cover all ten spots. ICON-D2 can end 1 to 2 hours before the 48 hours are over, the other two do not. So there are normally at least two models to compare.
+- **DMI has to be included,** because the owner has had good experience with [FCOO](https://app.fcoo.dk/ifm-maps/), whose short-range wind forecast is the DMI model ([Søsport](https://www.soesport.dk/nyheder/artikler/du-tjekker-vejret-forkert-kig-efter-vejrmodeller-og-ikke-vejrudsigter)). On 2026-12-30, 60 hours of wind at FCOO's documented example point differed from `dmi_harmonie_arome_europe` by 0.3 kn on average, and from five other models by 2 to 3 kn. So FCOO is not needed as a second source. [FCOO's interface](https://app.fcoo.dk/documentation/API.pdf) also has no gusts.
 - **Not `ecmwf_ifs025`:** its grid is coarser, and its wind was 2.3 kn stronger than ICON-D2 on average. That would look like disagreement.
-- **Waves:** `ewam` has complete data at all six surf spots. The total wave height (`wave_height`) fits better than the swell part alone, which missed 7 of 9 surf days at Weissenhäuser Strand.
+- **Waves:** `ewam` has complete data at all seven surf spots. Use the total waves (`wave_height`, `wave_period`, `wave_direction`), because the swell part alone misses most waves in the Baltic. This is what "swell" means in the feature list and in `config/spots.json`.
 - With several models in one call, each field name ends in the model name, for example `wind_speed_10m_icon_d2`. One call can hold all spots.
 - `forecast_days=2` starts at midnight. `forecast_hours=48` covers the 48 hours from now.
 
 ## For M5
 
-The gust limit of 8 kn decides a lot at Vitte: 6 green wingfoil days in the last 93 days, compared with 19 at a limit of 10 kn.
+- **Gust limit:** DMI forecasts stronger gusts than ICON-D2. At Fish Factory they were 10.5 kn above the mean wind (median), in ICON-D2 6.0 kn. The limit of 8 kn decides a lot there.
+- **Above 30 kn,** windsurfing would hardly ever be green. The 93 days had only 10 such daylight hours, and in 9 of them gusts were more than 8 kn above the mean wind (ICON-D2). A limit relative to the mean wind may fit better.
+- **Weight of the models:** all count the same at first. If DMI proves best on site, it could count more.

@@ -10,9 +10,9 @@
       "offshore": [[120, 265]]
     },
     {
-      "name": "Weissenhäuser Strand",
-      "lat": 54.3064,
-      "lon": 10.7643,
+      "name": "Weissenhaus",
+      "lat": 54.306,
+      "lon": 10.756,
       "sports": ["wingfoil", "windsurf", "surf"],
       "good_wind_directions": [[285, 325]],
       "offshore": [[85, 275]],
@@ -24,7 +24,7 @@
       "lat": 54.0014,
       "lon": 10.7841,
       "sports": ["wingfoil", "windsurf", "surf"],
-      "good_wind_directions": [[10, 100]],
+      "good_wind_directions": [[35, 100]],
       "offshore": [[150, 320]],
       "wave_model": "ewam",
       "good_swell_directions": [[35, 100]]
@@ -34,7 +34,7 @@
       "lat": 54.3828,
       "lon": 10.9539,
       "sports": ["wingfoil", "windsurf"],
-      "good_wind_directions": [[280, 325], [55, 100]],
+      "good_wind_directions": [[295, 335]],
       "offshore": [[115, 265]]
     },
     {
@@ -42,7 +42,7 @@
       "lat": 54.3473,
       "lon": 13.7407,
       "sports": ["wingfoil", "windsurf", "surf"],
-      "good_wind_directions": [[325, 100]],
+      "good_wind_directions": [[35, 100]],
       "offshore": [[125, 305]],
       "wave_model": "ewam",
       "good_swell_directions": [[325, 100]]
@@ -52,7 +52,7 @@
       "lat": 54.4442,
       "lon": 13.5756,
       "sports": ["wingfoil", "windsurf", "surf"],
-      "good_wind_directions": [[350, 145]],
+      "good_wind_directions": [[350, 35]],
       "offshore": [[165, 335]],
       "wave_model": "ewam",
       "good_swell_directions": [[10, 145]]
@@ -69,16 +69,18 @@
       "name": "Vitte (Hiddensee)",
       "lat": 54.5703,
       "lon": 13.1011,
-      "sports": null,
-      "good_wind_directions": [[215, 10]],
-      "offshore": [[30, 165]]
+      "sports": ["wingfoil", "windsurf", "surf"],
+      "good_wind_directions": [[295, 335]],
+      "offshore": [[30, 165]],
+      "wave_model": "ewam",
+      "good_swell_directions": [[225, 345]]
     },
     {
       "name": "Fish Factory (Hanstholm)",
       "lat": 57.1251,
       "lon": 8.6217,
       "sports": ["wingfoil", "windsurf", "surf"],
-      "good_wind_directions": [[260, 325], [80, 100]],
+      "good_wind_directions": [[260, 325]],
       "offshore": [[115, 250]],
       "wave_model": "ewam",
       "good_swell_directions": [[215, 325]]
@@ -88,7 +90,7 @@
       "lat": 57.0449,
       "lon": 8.4786,
       "sports": ["wingfoil", "windsurf", "surf"],
-      "good_wind_directions": [[215, 280], [35, 55]],
+      "good_wind_directions": [[215, 260], [35, 55]],
       "offshore": [[75, 205]],
       "wave_model": "ewam",
       "good_swell_directions": [[215, 325], [35, 55]]
@@ -97,6 +99,6 @@
   "profiles": {
     "wingfoil": { "mean_wind_min_kn": 15 },
     "windsurf": { "mean_wind_min_kn": 20 },
-    "surf": { "swell_min_m": null, "period_min_s": null }
+    "surf": { "swell_min_m": 1, "period_min_s": null }
   }
 }
