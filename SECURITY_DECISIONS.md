@@ -24,7 +24,7 @@ CI downloads Gitleaks 8.30.1 from its GitHub release and checks the SHA-256 befo
 
 ### Permissions and hooks for Claude Code
 
-`.claude/settings.json` allows and denies the commands from handover section 5. A hook blocks every tool call that names a `.env` file or a variant such as `.env.local`, `.envrc` or `prod.env`. A second hook limits the `reviewer` to commands that only read.
+`.claude/settings.json` allows and denies the commands from handover section 5. A hook blocks tool calls whose command, path or URL names a `.env` file or a variant such as `.env.local`, `.envrc` or `prod.env`. A second hook limits the `reviewer` to commands that only read.
 
 Known limits:
 
