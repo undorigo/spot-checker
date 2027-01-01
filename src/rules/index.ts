@@ -5,4 +5,4 @@
  * This folder must move unchanged into a native app. `tsconfig.core.json` and
  * `biome.json` enforce that. Filled in milestone M1.
  */
-export {};
+export * from "./config.ts";

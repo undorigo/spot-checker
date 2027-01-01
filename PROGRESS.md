@@ -1,45 +1,51 @@
 # Progress
 
-As of 2026-12-30
+As of 2027-01-01
 
 ## Status
 
-M0 is done and merged: project scaffold, Claude Code setup (permissions, hooks, `reviewer`, `finish-feature`), CI and feature list. The app shows only a placeholder page. None of the 24 features in `feature_list.json` has been started.
+M0 is done and merged: project scaffold, Claude Code setup (permissions, hooks, `reviewer`, `finish-feature`), CI and feature list. The app shows only a placeholder page.
+
+M1 has started. `config-validation` is done: `parseConfig` in `src/rules/config.ts` checks `config/spots.json` and lists all problems at once, each with the spot and the field. `npm test` checks the real file, and so does CI on every pull request. The app itself calls the check from M3 on. The other 23 features in `feature_list.json` are open.
 
 The repository is public, which GitHub Pages requires on the free plan. That settles the hosting item in handover section 9.
 
-The owner's ten spots are in `config/spots.json`. Their directions come from spot guides and the coastline. The owner has not confirmed them yet.
+The owner's ten spots are in `config/spots.json`. Their directions come from spot guides and the coastline. The owner has not confirmed the degrees yet.
 
 ## Next step
 
-M1 starts with `config-validation`. It also adds the fields that the values below need, including one that marks the surf spots with the Baltic exception.
+`direction-sectors`. `parseConfig` already rejects a sector that starts and ends in the same direction, including 0 to 360, so its width is never ambiguous. It cannot notice a sector whose start and end are swapped. A test on the real file does that instead: no wind direction may be both good and offshore. That test calculates with sectors itself and can use the new function.
 
-## Decided by the owner on 2026-12-30
+## How the limits are named
 
-- **The best wind direction** counts much more than directions that merely work.
+In `config/spots.json`, `min` and `max` are where green starts and ends, `yellow_min` and `yellow_max` where yellow starts and ends. Beyond that is red. Equal values leave no yellow range.
+
+The file does not say whether a value exactly on a limit still counts, but the decisions below and `feature_list.json` do. For surfing outside the Baltic, exactly 10 kn is yellow. At exactly 20 and 25 kn, the 4.2 m² wing is the right one.
+
+## Decided by the owner
+
+On 2026-12-30. The 35 kn limit and the 5.6 m² sail from 18 kn followed on 2027-01-01.
+
+- **The best wind direction** counts much more than directions that merely work. `good_wind_directions` holds only the best directions, and only they are green. Every other direction is yellow, no matter how far it is from the best one, until the offshore sector begins. The 15° in the handover therefore have no effect and are not in the file.
 - **Offshore wind** is red for wind sports as soon as one model reports it. As in the handover, directions blocked by land count as offshore.
-- **Upper limit for the mean wind:** 30 kn for wingfoil. Above that, only windsurfing is possible.
+- **Upper limit for the mean wind:** 30 kn for wingfoil and 35 kn for windsurfing, then red. Gusts do not count here, they have their own limit.
 - **Wing by mean wind:** 5.0 m² below 20 kn, 4.2 m² from 20 to 25 kn, 3.0 m² above 25 kn.
-- **Surf, waves:** very good from 1.5 to 2.0 m, maybe up to 2.5 m. 1.0 m is too low.
-- **Surf, wind:** green below 10 kn outside the Baltic, and up to 15 kn at any spot if it is offshore.
-- **Baltic exception for surfing:** waves there usually come only with autumn and winter storms, so wind is always part of good conditions. At Weissenhaus, Timmendorfer Strand, Göhren, Prora and Vitte, wind from every direction that is not offshore, so also side-shore, is green up to 25 kn, yellow up to 30 kn, then red. The exception does not change the limits for offshore wind. A surf school on the Baltic calls [Beaufort 6](https://coconut-sports.de/europa/deutschland/ostsee-surfen-kitesurfen-sup/) (22 to 27 kn) perfect for surfing without a sail. There is no source for the 30 kn, but in three years, waves of 1.5 to 2.5 m hardly ever came with more wind.
+- **Sail by mean wind:** 5.6 m² from 18 to 23 kn, 5.0 m² from 22 to 25 kn, 4.7 m² from 24 to 26 kn, 4.2 m² from 26 to 30 kn, 3.5 m² above 30 kn. These are rough estimates. Where they overlap, both sizes fit.
+- **Surf, wave height:** 1.5 to 2.0 m green, 1.25 to 1.5 m and 2.0 to 2.5 m yellow, otherwise red. The whole range is above the 1 m or so that guides recommend for beginners.
+- **Surf, wave period:** from 3 s. Waves of 1.25 m or more never had less than 3.6 s in three years, so this has no effect for now.
+- **Surf, offshore wind:** green up to 15 kn at any spot, yellow from 15 to 20 kn, then red, because it pushes a beginner out to sea.
+- **Surf, other wind outside the Baltic:** green below 10 kn, yellow from 10 to 15 kn, then red.
+- **Baltic exception for surfing:** waves there usually come only with autumn and winter storms, so wind is always part of good conditions. At Weissenhaus, Timmendorfer Strand, Göhren, Prora and Vitte, wind from every direction that is not offshore, so also side-shore, is green up to 25 kn, yellow up to 30 kn, then red. The exception does not change the limits for offshore wind. In the file, `baltic_wind_limits` marks these spots. A surf school on the Baltic calls [Beaufort 6](https://coconut-sports.de/europa/deutschland/ostsee-surfen-kitesurfen-sup/) (22 to 27 kn) perfect for surfing without a sail. There is no source for the 30 kn, but in three years, waves of 1.5 to 2.5 m hardly ever came with more wind.
 - **Models disagree** if they differ by more than 5 kn or 30°.
-- **Time window:** at least 2 hours, on any day.
-- **Gear:** the app names the wing size, but no boards or foils. There is no surfboard yet, so Waves mode names no gear. The windsurf gear follows later.
+- **Time window:** at least 2 hours, on any day and at any time of day.
+- **Gear:** the app names the wing or sail size, but no boards or foils. There is no surfboard yet, so Waves mode names no gear.
 
-## Proposed, the owner can still change it
+The wind limits for surfing are the "configured limits" in `surf-profile`, so offshore wind is not green at every speed. If at least one model or the mean reports offshore wind, but not all of them do, the hour is rated both ways and the stricter result counts.
 
-- **How the best wind direction counts:** `good_wind_directions` holds only the best directions, and only they are green. Every other direction is yellow, no matter how far it is from the best one, until the offshore sector begins. This settles the directions beyond the 15° in the handover.
-- **Upper limit for windsurfing:** 40 kn, the end of Beaufort 8.
-- **Wave height:** 1.5 to 2.0 m green, 1.25 to 1.5 m and 2.0 to 2.5 m yellow, otherwise red. `swell_min_m` is where green starts, like `mean_wind_min_kn`. The whole range is above the 1 m or so that guides recommend for beginners.
-- **Wave period:** from 3 s. Waves of 1.25 m or more never had less than 3.6 s in three years, so this has no effect for now.
-- **Stronger wind when surfing:** offshore is yellow from 15 to 20 kn, then red, because it pushes a beginner out to sea. Outside the Baltic, every other direction is yellow from 10 to 15 kn, then red. Together with the Baltic exception, these are the "configured limits" in `surf-profile`, so offshore wind is not green at every speed. If at least one model or the mean reports offshore wind, but not all of them do, the hour is rated both ways and the stricter result counts.
-
-For thunderstorms the feature list takes the strict reading: one model is enough for red, because weather codes cannot be averaged.
+For thunderstorms the feature list takes the strict reading: one model is enough for red, because weather codes cannot be averaged. The codes belong in the code and not in the file, so that no edit to the file can switch this rule off.
 
 ## Still missing
 
-- Windsurf gear: sail sizes with their wind range
 - Before M3: does the owner confirm the answer card plus timeline (handover section 9)?
 - Approval in M1: the dev dependency `@vitest/coverage-v8`, to measure the goal of 90 % coverage (feature `rule-coverage`)
 
@@ -47,7 +53,7 @@ For thunderstorms the feature list takes the strict reading: one model is enough
 
 Tested with past forecasts, counting windows of at least 2 hours in daylight.
 
-**Wind sports**, 93 days up to 2026-12-30, mean of ICON-D2 and DMI: 30 days had at least one green spot. With the wider sectors used before, it was 39.
+**Wind sports**, 93 days up to 2026-12-30, mean of ICON-D2 and DMI: 30 days had at least one green spot. With the wider sectors used before, it was 39. The 35 kn limit for windsurfing came later, but only 10 daylight hours had more than 30 kn.
 
 **Surf**, three years up to 2026-12-29, wind from ICON-D2 alone. The app will average several models and turn green into yellow when they disagree. This check ignores that.
 

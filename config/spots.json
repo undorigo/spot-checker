@@ -1,5 +1,8 @@
 {
   "default_mode": "wind",
+  "daylight_margin_minutes": 30,
+  "model_spread": { "wind_max_kn": 5, "direction_max_deg": 30 },
+  "time_window": { "min_hours": 2, "weekday_from_hour": 0, "weekend_from_hour": 0 },
   "spots": [
     {
       "name": "Altenteil (Fehmarn)",
@@ -17,7 +20,8 @@
       "good_wind_directions": [[285, 325]],
       "offshore": [[85, 275]],
       "wave_model": "ewam",
-      "good_swell_directions": [[280, 35]]
+      "good_swell_directions": [[280, 35]],
+      "baltic_wind_limits": true
     },
     {
       "name": "Timmendorfer Strand",
@@ -27,7 +31,8 @@
       "good_wind_directions": [[35, 100]],
       "offshore": [[150, 320]],
       "wave_model": "ewam",
-      "good_swell_directions": [[35, 100]]
+      "good_swell_directions": [[35, 100]],
+      "baltic_wind_limits": true
     },
     {
       "name": "Heiligenhafen",
@@ -45,7 +50,8 @@
       "good_wind_directions": [[35, 100]],
       "offshore": [[125, 305]],
       "wave_model": "ewam",
-      "good_swell_directions": [[325, 100]]
+      "good_swell_directions": [[325, 100]],
+      "baltic_wind_limits": true
     },
     {
       "name": "Prora (Rügen)",
@@ -55,7 +61,8 @@
       "good_wind_directions": [[350, 35]],
       "offshore": [[165, 335]],
       "wave_model": "ewam",
-      "good_swell_directions": [[10, 145]]
+      "good_swell_directions": [[10, 145]],
+      "baltic_wind_limits": true
     },
     {
       "name": "Ummanz (Rügen)",
@@ -73,7 +80,8 @@
       "good_wind_directions": [[295, 335]],
       "offshore": [[30, 165]],
       "wave_model": "ewam",
-      "good_swell_directions": [[225, 345]]
+      "good_swell_directions": [[225, 345]],
+      "baltic_wind_limits": true
     },
     {
       "name": "Fish Factory (Hanstholm)",
@@ -83,7 +91,8 @@
       "good_wind_directions": [[260, 325]],
       "offshore": [[115, 250]],
       "wave_model": "ewam",
-      "good_swell_directions": [[215, 325]]
+      "good_swell_directions": [[215, 325]],
+      "baltic_wind_limits": false
     },
     {
       "name": "Klitmøller Riff",
@@ -93,12 +102,53 @@
       "good_wind_directions": [[215, 260], [35, 55]],
       "offshore": [[75, 205]],
       "wave_model": "ewam",
-      "good_swell_directions": [[215, 325], [35, 55]]
+      "good_swell_directions": [[215, 325], [35, 55]],
+      "baltic_wind_limits": false
     }
   ],
   "profiles": {
-    "wingfoil": { "mean_wind_min_kn": 15 },
-    "windsurf": { "mean_wind_min_kn": 20 },
-    "surf": { "swell_min_m": 1.5, "period_min_s": null }
+    "wingfoil": {
+      "mean_wind_yellow_min_kn": 13,
+      "mean_wind_min_kn": 15,
+      "mean_wind_max_kn": 30,
+      "mean_wind_yellow_max_kn": 30,
+      "gustiness_max_kn": 8,
+      "gustiness_yellow_max_kn": 12,
+      "gear": [
+        { "size_m2": 5.0, "mean_wind_min_kn": 0, "mean_wind_max_kn": 20 },
+        { "size_m2": 4.2, "mean_wind_min_kn": 20, "mean_wind_max_kn": 25 },
+        { "size_m2": 3.0, "mean_wind_min_kn": 25, "mean_wind_max_kn": 30 }
+      ]
+    },
+    "windsurf": {
+      "mean_wind_yellow_min_kn": 18,
+      "mean_wind_min_kn": 20,
+      "mean_wind_max_kn": 35,
+      "mean_wind_yellow_max_kn": 35,
+      "gustiness_max_kn": 8,
+      "gustiness_yellow_max_kn": 12,
+      "gear": [
+        { "size_m2": 5.6, "mean_wind_min_kn": 18, "mean_wind_max_kn": 23 },
+        { "size_m2": 5.0, "mean_wind_min_kn": 22, "mean_wind_max_kn": 25 },
+        { "size_m2": 4.7, "mean_wind_min_kn": 24, "mean_wind_max_kn": 26 },
+        { "size_m2": 4.2, "mean_wind_min_kn": 26, "mean_wind_max_kn": 30 },
+        { "size_m2": 3.5, "mean_wind_min_kn": 30, "mean_wind_max_kn": 35 }
+      ]
+    },
+    "surf": {
+      "swell_yellow_min_m": 1.25,
+      "swell_min_m": 1.5,
+      "swell_max_m": 2.0,
+      "swell_yellow_max_m": 2.5,
+      "period_yellow_min_s": 3,
+      "period_min_s": 3,
+      "swell_direction_tolerance_deg": 20,
+      "wind_max_kn": 10,
+      "wind_yellow_max_kn": 15,
+      "offshore_wind_max_kn": 15,
+      "offshore_wind_yellow_max_kn": 20,
+      "baltic_wind_max_kn": 25,
+      "baltic_wind_yellow_max_kn": 30
+    }
   }
 }
