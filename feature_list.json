@@ -9,7 +9,7 @@
         "Unknown sports, missing fields and sectors outside 0 to 360 degrees are rejected, and the message names the spot and the field.",
         "Open values (null) are reported as missing and never replaced by a guess."
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "direction-sectors",
