@@ -10,7 +10,7 @@ M1 has started. `config-validation` is done: `parseConfig` in `src/rules/config.
 
 The repository is public, which GitHub Pages requires on the free plan. That settles the hosting item in handover section 9.
 
-The owner's ten spots are in `config/spots.json`. Their directions come from spot guides and the coastline. The owner has not confirmed the degrees yet.
+The owner's ten spots are in `config/spots.json`. Their directions come from spot guides and the coastline. On 2027-01-01 the owner said that the wind directions look fine for now.
 
 ## Next step
 
